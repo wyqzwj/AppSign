@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.appsign.attendance.mapper.AttendanceRecordMapper">
+    <select id="selectByUserIdAndDate" resultType="com.appsign.attendance.entity.AttendanceRecord">
+        SELECT * FROM attendance_record WHERE user_id = #{userId} AND date = #{date}
+    </select>
+    
+    <select id="selectByUserIdAndMonth" resultType="com.appsign.attendance.entity.AttendanceRecord">
+        SELECT * FROM attendance_record WHERE user_id = #{userId} AND YEAR(date) = #{year} AND MONTH(date) = #{month}
+        ORDER BY date DESC
+    </select>
+    
+    <select id="selectByMonth" resultType="com.appsign.attendance.entity.AttendanceRecord">
+        SELECT * FROM attendance_record WHERE YEAR(date) = #{year} AND MONTH(date) = #{month}
+        ORDER BY date DESC, user_id
+    </select>
+</mapper>
